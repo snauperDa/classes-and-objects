@@ -5,7 +5,6 @@
 ******************************/
 
 #include <iostream>
-#include <limits>
 #include <string>
 
 using namespace std;
@@ -55,14 +54,35 @@ public:
   }
 };
 
-int parseInt(string text) {
-  size_t used = 0;
-  int value = stoi(text, &used);
+int main() {
+  string firstName;
+  string firstBoss;
+  string secondName;
+  string secondBoss;
+  int secondVisits;
+  int firstVisits;
 
-  if (used != text.size()) {
-    throw invalid_argument("There are extra characters after the number");
+  cout << "Enter name first dungeon and enter count visits and enter boss name: ";
+
+  if (!getline(cin, firstName) || !cin >> firstVisits || !getline(cin, firstBoss)) {
+    cout << "You have not entered one of the values";
   }
 
-  return value;
-}
+  cout << "Enter name second dungeon and enter visits and enter boss name: ";
 
+  if (!getline(cin, secondName) || !cin >> secondVisits || !getline(cin, secondBoss)) {
+    cout << "You have not entered one of the values";
+  }
+
+  Dungeon first(firstName, firstVisits, firstBoss);
+  Dungeon second(secondName, secondVisits, secondBoss);
+
+  first.recordVisit();
+
+  cout << "\nBosses: " << first.getBossName() << ", "
+       << second.getBossName() << '\n'
+       << first.describe() << '\n'
+       << second.describe();
+  
+  return 0;
+}
