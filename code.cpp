@@ -54,3 +54,15 @@ public:
     return "Dungeon " + getName() + ", visits: " + to_string(getVisits()) + ", boss: " + bossName;
   }
 };
+
+int parseInt(string text) {
+  size_t used = 0;
+  int value = stoi(text, &used);
+
+  if (used != text.size()) {
+    throw invalid_argument("There are extra characters after the number");
+  }
+
+  return value;
+}
+
