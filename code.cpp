@@ -37,3 +37,20 @@ public:
 
   virtual ~Location() = default;
 };
+
+class Dungeon : public Location {
+private:
+  string bossName;
+
+public:
+  Dungeon(string locationName, int locationVisits, string dungeonBossName) : Location(locationName, locationVisits), bossName(dungeonBossName) {
+  }
+
+  string getBossName() {
+    return bossName;
+  }
+
+  string describe() override {
+    return "Dungeon " + getName() + ", visits: " + to_string(getVisits()) + ", boss: " + bossName;
+  }
+};
